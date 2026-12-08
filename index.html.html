@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conjunction Hunter: Family Ties</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
+<meta name="claude:search" content="An English grammar game for lower secondary students on the theme of family ties. One sentence appears at a time and players click the conjunctions in it, including pairs such as both…and and neither…nor, before the countdown timer or their lives run out. It has a standard mode and a support mode with extra lives and time. Similar to a word-hunt game.">
+<style>
+:root{--bg:#f6f3ee;--card:#fff;--text:#2a2118;--muted:#6b5d4d;--line:#e0d6c8;--accent:#0f766e;--good:#17803d;--goodbg:#dff5e6;--bad:#b3261e;--badbg:#fde4e2;--warn:#b45309;--warnbg:#ffeccf;--heart:#d62839;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17120d;--card:#221b14;--text:#f3ebe0;--muted:#b9a995;--line:#3a2f23;--accent:#5eead4;--good:#6fdc98;--goodbg:#143323;--bad:#ff8d85;--badbg:#401a18;--warn:#ffb866;--warnbg:#463015;--heart:#ff6b7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17120d;--card:#221b14;--text:#f3ebe0;--muted:#b9a995;--line:#3a2f23;--accent:#5eead4;--good:#6fdc98;--goodbg:#143323;--bad:#ff8d85;--badbg:#401a18;--warn:#ffb866;--warnbg:#463015;--heart:#ff6b7a;color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:600;font-size:.95rem}
+.pill.low{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+.heart{color:var(--heart);font-size:1.05rem}.heart.lost{opacity:.25}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+details{margin:0 0 14px}
+summary{cursor:pointer;font-weight:600;color:var(--accent)}
+.ref{display:grid;gap:8px;margin-top:10px}
+.ref div{border-radius:10px;padding:8px 12px;font-size:.95rem;background:var(--bg)}
+#sent{font-size:1.4rem;line-height:2.2;min-height:4.4em}
+.w{cursor:pointer;border-radius:6px;padding:2px 2px;border:0;background:none;font:inherit;color:inherit}
+.w:hover:not(:disabled){background:var(--warnbg)}
+.w:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.w.found{background:var(--goodbg);color:var(--good);font-weight:700}
+.w.missed{background:var(--warnbg);color:var(--warn);font-weight:700}
+.w.bad{background:var(--badbg);color:var(--bad);animation:shake .3s}
+.w:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.msg{min-height:1.6em;margin:12px 0 0;font-weight:600}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}
+:root:not([data-theme="light"]) .btn{color:#17120d}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent)}
+.modes{display:grid;gap:12px;margin-top:12px}
+@media(min-width:560px){.modes{grid-template-columns:1fr 1fr}}
+.mode{text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px;font:inherit;color:var(--text);cursor:pointer}
+.mode:hover{border-color:var(--accent)}
+.mode b{display:block;font-size:1.1rem}.mode span{color:var(--muted);font-size:.95rem}
+.hide{display:none}
+.big{font-size:2.2rem;font-weight:800;line-height:1.2;margin:0 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+:root{--bg:#fff7e6;--card:#fff;--text:#2b2140;--muted:#6a5a85;--line:#ffd9a0;--accent:#7c3aed}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1530;--card:#2a1f45;--text:#f6efff;--muted:#cdbfe8;--line:#4a3a73;--accent:#c4a3ff}}
+:root[data-theme="dark"]{--bg:#1d1530;--card:#2a1f45;--text:#f6efff;--muted:#cdbfe8;--line:#4a3a73;--accent:#c4a3ff}
+body{font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;font-weight:600;background-image:radial-gradient(circle at 8% 0,rgba(255,110,170,.28) 0,transparent 35%),radial-gradient(circle at 96% 8%,rgba(80,200,255,.28) 0,transparent 32%),radial-gradient(circle at 50% 100%,rgba(255,200,60,.25) 0,transparent 40%);background-attachment:fixed}
+.hero{display:flex;gap:14px;align-items:center;background:linear-gradient(120deg,#ff9a3c,#ff4f8b 60%,#7c3aed);color:#fff;border-radius:22px;padding:14px 18px;margin-bottom:16px;box-shadow:0 6px 0 rgba(0,0,0,.15)}
+.hero svg{width:96px;flex:none}.hero h1{color:#fff;margin:0;font-weight:800}.hero .sub{color:#fff;margin:4px 0 0}
+.bar .pill{border-width:2px;font-weight:800}
+.bar .pill:nth-child(1){background:#e0f2fe;color:#075985;border-color:#7dd3fc}
+.bar .pill:nth-child(2){background:#ffe4e6;color:#9f1239;border-color:#fda4af}
+.bar .pill:nth-child(3){background:#ede9fe;color:#5b21b6;border-color:#c4b5fd}
+.bar .pill:nth-child(4){background:#fef9c3;color:#854d0e;border-color:#fde047}
+.bar .pill.low{background:#ff4d5e;color:#fff;border-color:#b3261e}
+.panel{border:3px solid var(--line);border-radius:22px;box-shadow:0 5px 0 var(--line)}
+.pic{font-size:3.2rem;line-height:1.1;text-align:center;margin-bottom:4px}
+#sent{text-align:center;font-size:1.5rem;font-weight:800}
+.w{border-radius:10px;padding:3px 4px}
+.w:hover:not(:disabled){background:#fff0b3;color:#2b2140;transform:translateY(-2px)}
+.w.found{background:#b6f2c8;color:#0b5d2b}.w.missed{background:#ffd48a;color:#7a3e00}.w.bad{background:#ffc9cf;color:#9b1c2a}
+.msg{text-align:center}
+.btn,:root:not([data-theme="light"]) .btn{background:linear-gradient(180deg,#8b5cf6,#6d28d9);color:#fff;border-radius:14px;padding:12px 20px;font-weight:800;box-shadow:0 4px 0 #4c1d95}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #4c1d95}
+.btn.ghost,:root:not([data-theme="light"]) .btn.ghost{background:var(--card);color:var(--accent);border:2px solid var(--accent);box-shadow:0 4px 0 var(--accent)}
+.mode{border-width:3px;border-radius:18px}
+.mode span{color:inherit;opacity:.85}
+.mode[data-m=std]{background:#e0f2fe;border-color:#38bdf8;color:#0c4a6e}
+.mode[data-m=sup]{background:#dcfce7;border-color:#4ade80;color:#14532d}
+.mode[data-m=std] b::before{content:"⭐ "}.mode[data-m=sup] b::before{content:"🌈 "}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.big{animation:pop .5s}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:480px){.hero svg{width:64px}.hero h1{font-size:1.35rem}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<svg viewBox="0 0 120 90" role="img" aria-label="A happy family in front of a house"><rect x="8" y="42" width="104" height="44" rx="8" fill="#fff3d6"/><path d="M0 46 60 6l60 40z" fill="#ff5d6c"/><circle cx="60" cy="30" r="10" fill="#fff"/><path d="M60 37c-8-5-9-10-5-11 2 0 4 1 5 3 1-2 3-3 5-3 4 1 3 6-5 11z" fill="#ff5d6c"/><circle cx="36" cy="58" r="7" fill="#ffcf9f"/><rect x="28" y="65" width="16" height="21" rx="7" fill="#3b82f6"/><circle cx="84" cy="58" r="7" fill="#ffcf9f"/><rect x="76" y="65" width="16" height="21" rx="7" fill="#ec4899"/><circle cx="60" cy="68" r="5.5" fill="#ffcf9f"/><rect x="54" y="74" width="12" height="12" rx="5" fill="#22c55e"/></svg>
+<div><h1>Conjunction Hunter: Family Ties</h1>
+<p class="sub">Unit 1. Find the words that join ideas together before time or lives run out.</p></div>
+</header>
+
+<section id="intro" class="panel">
+<p style="margin-top:0"><b>How to play:</b> One sentence appears at a time. Click every conjunction in it. Some sentences have a pair, like “both … and”, so click both words. A wrong click costs one life. You can skip a sentence, but it also costs a life. Clear at least 6 sentences to complete the mission.</p>
+<details style="margin-bottom:0">
+<summary>Need a reminder? Open the conjunction guide</summary>
+<div class="ref">
+<div><b>Single:</b> and, but, or, so, yet, because, although, when, if, while, before.</div>
+<div><b>Pairs:</b> both … and, neither … nor, either … or.</div>
+</div>
+</details>
+<p><b>Choose your mode:</b></p>
+<div class="modes">
+<button class="mode" data-m="std"><b>Standard</b><span>3 lives and 120 seconds</span></button>
+<button class="mode" data-m="sup"><b>Support mode</b><span>5 lives and 200 seconds</span></button>
+</div>
+</section>
+
+<section id="play" class="hide">
+<div class="bar">
+<span class="pill" id="time"></span>
+<span class="pill" id="lives" aria-label="Lives left"></span>
+<span class="pill" id="num"></span>
+<span class="pill" id="score"></span>
+</div>
+<div class="panel">
+<div id="pic" class="pic" aria-hidden="true"></div>
+<div id="sent"></div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="row">
+<button class="btn hide" id="nxt">Next sentence</button>
+<button class="btn ghost" id="skip">Skip (lose a life)</button>
+<button class="btn ghost" id="fin" disabled>Finish now</button>
+</div>
+</div>
+</section>
+
+<section id="end" class="panel hide" aria-live="polite">
+<p class="big" id="title"></p>
+<p id="summary"></p>
+<div class="row"><button class="btn" id="again">Play again</button></div>
+</section>
+</main>
+<script>
+const S=[
+"{Both|1} my mother {and|1} my father work hard to support our family.",
+"I help my sister with her homework {because|1} she finds math difficult.",
+"{Neither|1} my grandfather {nor|1} my grandmother likes eating out.",
+"We usually have dinner together, {but|1} my brother sometimes comes home late.",
+"{Although|1} my uncle lives far away, he calls us every Sunday.",
+"You can {either|1} visit your cousins {or|1} send them a video message.",
+"My parents are strict, {yet|1} they always listen to our opinions.",
+"I felt happy {when|1} my whole family gathered during the holidays.",
+"{If|1} you respect your elders, they will respect you too.",
+"{Both|1} my brother {and|1} I clean the house on weekends, {so|2} our mother can rest."
+];
+const E=["👪","📚","👴👵","🍛","✈️📞","📱💌","💬","🎊🏡","🤝","🧹🏠"];
+const TOTAL=S.length,NEED=6,MODES={std:{lives:3,time:120},sup:{lives:5,time:200}};
+const $=id=>document.getElementById(id);
+let idx,cleared,score,lives,left,timer,running,maxLives,groups,got,resolved;
+
+function mk(t,g){
+  const b=document.createElement("button");b.type="button";b.className="w";b.textContent=t;
+  if(g)b.dataset.g=g;
+  b.onclick=()=>pick(b);return b;
+}
+function show(){
+  resolved=false;groups=new Set();got=new Set();$("pic").textContent=E[idx];
+  const box=$("sent");box.textContent="";
+  S[idx].split(/(\{[^}]+\})/).forEach(p=>{
+    if(!p)return;
+    if(p[0]==="{"){const[w,g]=p.slice(1,-1).split("|");groups.add(g);box.append(mk(w,g),document.createTextNode(" "))}
+    else p.split(/(\s+)/).forEach(t=>{if(t)box.append(/^\s+$/.test(t)?document.createTextNode(" "):mk(t,null))});
+  });
+  $("msg").textContent=groups.size>1?"This sentence has "+groups.size+" conjunctions or pairs.":"Click the conjunction.";
+  $("nxt").classList.add("hide");$("skip").classList.remove("hide");hud();
+}
+function hud(){
+  $("time").textContent="Time: "+left+"s";$("time").classList.toggle("low",left<=15);
+  const l=$("lives");l.textContent="Lives: ";
+  for(let i=0;i<maxLives;i++){const h=document.createElement("span");h.className="heart"+(i>=lives?" lost":"");h.textContent="♥";l.append(h)}
+  $("num").textContent="Sentence "+(idx+1)+"/"+TOTAL;$("score").textContent="Score: "+score;
+  $("fin").disabled=cleared<NEED;
+}
+function start(m){
+  const M=MODES[m];idx=0;cleared=0;score=0;lives=maxLives=M.lives;left=M.time;running=true;
+  $("intro").classList.add("hide");$("end").classList.add("hide");$("play").classList.remove("hide");
+  $("nxt").classList.add("hide");
+  show();clearInterval(timer);
+  timer=setInterval(()=>{left--;hud();if(left<=0)end("time")},1000);
+}
+function reveal(){document.querySelectorAll(".w").forEach(x=>{if(x.dataset.g&&!x.classList.contains("found"))x.classList.add("missed")})}
+function resolve(){
+  resolved=true;$("skip").classList.add("hide");
+  $("nxt").textContent=idx===TOTAL-1?"See results":"Next sentence";
+  $("nxt").classList.remove("hide");$("nxt").focus();
+}
+function pick(b){
+  if(!running||resolved||b.classList.contains("found"))return;
+  const g=b.dataset.g;
+  if(g){
+    got.add(g);score+=10;
+    document.querySelectorAll('[data-g="'+g+'"]').forEach(x=>x.classList.add("found"));
+    if(got.size===groups.size){cleared++;$("msg").textContent="🎉 Correct! Well done.";resolve();hud()}
+    else{$("msg").textContent="👍 Good! There is one more conjunction in this sentence.";hud()}
+  }else{
+    lives--;hud();
+    b.classList.add("bad");setTimeout(()=>b.classList.remove("bad"),600);
+    $("msg").textContent="“"+b.textContent.replace(/[.,]/g,"")+"” is not a conjunction. You lost a life.";
+    if(lives<=0)end("lives");
+  }
+}
+function end(why){
+  if(!running)return;running=false;clearInterval(timer);
+  reveal();document.querySelectorAll(".w").forEach(x=>x.disabled=true);
+  $("nxt").classList.add("hide");$("skip").classList.add("hide");$("fin").disabled=true;
+  const ok=cleared>=NEED,bonus=ok?left:0;score+=bonus;
+  $("title").textContent=cleared===TOTAL?"🏆 Perfect! You cleared every sentence!":ok?"🎉 Mission complete!":why==="time"?"Time’s up!":why==="lives"?"Out of lives!":"Round over";
+  $("summary").textContent="You cleared "+cleared+" of "+TOTAL+" sentences."+(ok?" You earned "+bonus+" bonus points for the time left. Final score: "+score+".":" You needed at least "+NEED+". Try again, you can do it!")+(why==="time"||why==="lives"?" Any conjunctions you missed in the last sentence are shown in orange.":"");
+  $("end").classList.remove("hide");hud();$("end").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>start(b.dataset.m));
+$("nxt").onclick=()=>{idx++;if(idx>=TOTAL)end("done");else show()};
+$("skip").onclick=()=>{
+  if(!running||resolved)return;
+  lives--;reveal();$("msg").textContent="The answer is shown in orange. You lost a life.";resolve();hud();
+  if(lives<=0)end("lives");
+};
+$("fin").onclick=()=>end("done");
+$("again").onclick=()=>{$("play").classList.add("hide");$("end").classList.add("hide");$("intro").classList.remove("hide");window.scrollTo(0,0)};
+</script>
+</body>
+</html>
